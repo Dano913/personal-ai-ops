@@ -9,6 +9,27 @@
       "branch": "main"
     }
   ],
+  "host_checks": {
+    "systemd_user_units": [
+      "mi-servicio.service"
+    ],
+    "http_endpoints": [
+      {
+        "name": "api-local",
+        "url": "http://127.0.0.1:8100/health",
+        "expect_json_ok": true
+      }
+    ],
+    "docker_containers": [
+      "personal-agent-sandbox"
+    ],
+    "disk": {
+      "path": "/",
+      "max_used_pct": 90.0,
+      "min_free_gb": 8.0
+    },
+    "min_mem_available_gb": 1.0
+  },
   "backup": {
     "remote": "crypt:",
     "max_age_hours": 48,

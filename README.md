@@ -46,6 +46,7 @@ flowchart TD
 
 | Paso | Qué aprender / configurar | Archivo |
 |---|---|---|
+| 0 | **Montarlo en tu equipo de cero a producción (5 fases)** | [00 · Puesta en marcha paso a paso](docs/00-puesta-en-marcha.md) |
 | 1 | Arquitectura y separación de responsabilidades | [01 · Arquitectura](docs/01-arquitectura.md) |
 | 2 | Gobernanza, reparto de agentes y **pre-flight de modelos** | [02 · Gobernanza y recursos](docs/02-gobernanza-y-recursos.md) |
 | 3 | Automatizaciones a 0 tokens, tri-estado, backups y heartbeat | [03 · Operación y recuperación](docs/03-operacion-y-recuperacion.md) |
@@ -62,12 +63,14 @@ flowchart TD
   - [skills/relevo/SKILL.md](skills/relevo/SKILL.md) — cambio limpio de agente o hilo nuevo contrastando el estado real de Git.
   - [skills/repo-ship/SKILL.md](skills/repo-ship/SKILL.md) — validación, commit selectivo y push sin mezclar cambios ajenos ni filtrar secretos.
 - **Scripts deterministas (100 % stdlib Python):**
+  - [scripts/check_host.py](scripts/check_host.py) — vigilancia configurable desde `config.json` (unidades `systemd`, HTTP, Docker, disco y RAM) con salida tri-estado y JSON compatible con `status_triage.py`.
   - [scripts/status_triage.py](scripts/status_triage.py) — resumen tri-estado (`FALLO` → `SIN VERIFICAR` → `OK`) con control de frescura de datos.
   - [scripts/run_job.py](scripts/run_job.py) — runner con timeout, logs rotados y notificaciones bajo fallo o salida.
   - [scripts/verify_backup_restore.py](scripts/verify_backup_restore.py) — simulacro efímero de restauración (`rclone` o `--self-test` local) con `PRAGMA integrity_check` y SHA-256.
   - [scripts/heartbeat_ping.py](scripts/heartbeat_ping.py) — señal externa anti-silencios (Healthchecks.io / Uptime Kuma) leyendo la URL desde un archivo `0600` fuera de Git.
   - [scripts/validate_repo.py](scripts/validate_repo.py) — validador de enlaces Markdown y patrones de secretos.
 - **Plantillas de despliegue de ejemplo:**
+  - [examples/backup-core.sh.example](examples/backup-core.sh.example) — backup cifrado con `rclone crypt` + snapshots consistentes de SQLite (`.backup` + `PRAGMA integrity_check`).
   - [examples/systemd/](examples/systemd/personal-os-job.service.example) — unidades `systemd --user` para jobs periódicos y heartbeat.
   - [examples/docker/agent-sandbox.compose.yaml](examples/docker/agent-sandbox.compose.yaml) — contenedor de agente aislado (`bridge`, sin `docker.sock`, `no-new-privileges`, límites de RAM/PIDs y rotación de logs).
 

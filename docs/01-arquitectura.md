@@ -1,6 +1,6 @@
 # 01 · Arquitectura y separación de responsabilidades
 
-[Inicio](../README.md) · [Siguiente · Gobernanza y recursos](02-gobernanza-y-recursos.md)
+[Inicio](../README.md) · [Anterior · Puesta en marcha](00-puesta-en-marcha.md) · [Siguiente · Gobernanza y recursos](02-gobernanza-y-recursos.md)
 
 ## El error más común al montar un "Personal OS" con IA
 

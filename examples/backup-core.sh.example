@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Plantilla de backup cifrado del núcleo imprescindible (rclone crypt + SQLite consistente).
+#
+# Buenas prácticas aplicadas:
+#   - Idempotente: en ejecuciones sucesivas `rclone copy` sube solo lo que cambió.
+#   - Nunca copia bases SQLite en vivo directamente: usa `.backup` en solo lectura
+#     y exige `PRAGMA integrity_check == ok` antes de subir.
+#   - Limpia todos los directorios temporales al salir (`trap cleanup EXIT`, `umask 077`).
+#   - Emparejado con `scripts/verify_backup_restore.py` para ensayar restauraciones.
+#
+# Uso:
+#   cp examples/backup-core.sh.example ~/.local/bin/backup-core.sh
+#   chmod 700 ~/.local/bin/backup-core.sh
+#   # Edita las rutas de abajo a tu máquina y prueba primero en modo simulación:
+#   ~/.local/bin/backup-core.sh --dry-run
+
+set -euo pipefail
+umask 077
+
+DRY_RUN=0
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=1
+fi
+
+SRC="$HOME"
+DST="${BACKUP_REMOTE:-crypt:}"
+OPTS=(--transfers 4 --checkers 8 --log-level INFO)
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  OPTS+=(--dry-run)
+fi
+
+TMP_ROOT="$(mktemp -d)"
+cleanup() {
+  rm -rf -- "$TMP_ROOT"
+}
+trap cleanup EXIT
+
+backup_sqlite() {
+  local label="$1"
+  local db_src="$2"
+  local remote_dst="$3"
+  if [[ ! -f "$db_src" ]]; then
+    echo "[-] Omitiendo $label (no existe: $db_src)"
+    return 0
+  fi
+  local snap="$TMP_ROOT/${label}.db"
+  sqlite3 "file:${db_src}?mode=ro" ".timeout 5000" ".backup '${snap}'"
+  sqlite3 "$snap" "PRAGMA integrity_check;" | grep -qx "ok"
+  rclone copyto "$snap" "$DST/$remote_dst" "${OPTS[@]}"
+}
+
+echo "== 1/4 Documentos y notas personales =="
+[[ -d "$SRC/Documentos" ]] && rclone copy "$SRC/Documentos" "$DST/home/Documentos" "${OPTS[@]}"
+
+echo "== 2/4 Configuración y claves fuera de Git =="
+[[ -f "$SRC/.gitconfig" ]] && rclone copyto "$SRC/.gitconfig" "$DST/dotfiles/.gitconfig" "${OPTS[@]}"
+[[ -d "$SRC/.ssh" ]] && rclone copy "$SRC/.ssh" "$DST/dotfiles/.ssh" "${OPTS[@]}"
+[[ -d "$SRC/.config/personal-os" ]] && rclone copy "$SRC/.config/personal-os" "$DST/config/personal-os" "${OPTS[@]}"
+
+echo "== 3/4 Bases SQLite consistentes (ejemplo) =="
+# Sustituye por las bases SQLite reales que quieras respaldar:
+backup_sqlite "app_demo" "$SRC/.local/share/mi-app/app.db" "config/app/app.db"
+
+echo "== 4/4 Marca de inventario / frescura =="
+INV_FILE="$TMP_ROOT/latest.json"
+printf '{"generated_at":"%s","dry_run":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$( [[ "$DRY_RUN" -eq 1 ]] && echo true || echo false )" > "$INV_FILE"
+rclone copyto "$INV_FILE" "$DST/inventario/latest.json" "${OPTS[@]}"
+
+echo "== Backup del núcleo completado =="

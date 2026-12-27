@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts import heartbeat_ping, run_job, status_triage, validate_repo, verify_backup_restore
+from scripts import check_host, heartbeat_ping, run_job, status_triage, validate_repo, verify_backup_restore
 
 
 class StatusTriageTest(unittest.TestCase):
@@ -114,10 +115,61 @@ class HeartbeatTest(unittest.TestCase):
                 os.environ["HEARTBEAT_URL_FILE"] = old_file
 
 
+class CheckHostTest(unittest.TestCase):
+    def test_collect_host_checks_tri_state_and_triage_interop(self) -> None:
+        cfg = {
+            "systemd_user_units": ["app.service", "broken.service"],
+            "http_endpoints": [{"name": "api", "url": "http://127.0.0.1:8100/health", "expect_json_ok": True}],
+            "docker_containers": ["sandbox"],
+            "disk": {"path": "/", "max_used_pct": 90.0, "min_free_gb": 8.0},
+            "min_mem_available_gb": 1.0,
+        }
+
+        def fake_run(cmd: list[str], timeout: int) -> tuple[int, str, str]:
+            if "app.service" in cmd:
+                return 0, "active", ""
+            if "broken.service" in cmd:
+                return 3, "failed", ""
+            if "docker" in cmd:
+                return 124, "", "timeout tras 10s"
+            return 127, "", "missing"
+
+        def fake_http(url: str, *, expect_json_ok: bool = False, timeout: int = 5) -> tuple[str, str]:
+            return "OK", "HTTP 200 (ok=true)"
+
+        results = check_host.collect_host_checks(
+            cfg,
+            run_fn=fake_run,
+            http_fn=fake_http,
+            disk_fn=lambda _: (50.0, 40.0),
+            mem_fn=lambda: 6.5,
+        )
+        by_name = {r.name: r for r in results}
+        self.assertEqual(by_name["systemd:broken.service"].state, "FALLO")
+        self.assertEqual(by_name["docker:sandbox"].state, "SIN VERIFICAR")
+        self.assertEqual(by_name["systemd:app.service"].state, "OK")
+        self.assertEqual(results[0].state, "FALLO")
+
+        # Interoperabilidad directa con status_triage.py
+        payload = check_host.to_triage_payload(results)
+        triage_items = status_triage.evaluate_checks(payload)
+        self.assertEqual(triage_items[0].state, "FALLO")
+        self.assertTrue(any(i.state == "SIN VERIFICAR" for i in triage_items))
+        self.assertTrue(any(i.state == "OK" for i in triage_items))
+
+
 class RepoValidationTest(unittest.TestCase):
     def test_repo_links_and_secrets_pass(self) -> None:
         self.assertEqual(validate_repo.validate_markdown_links(ROOT), [])
         self.assertEqual(validate_repo.validate_no_secrets(ROOT), [])
+
+    def test_backup_example_bash_syntax_valid(self) -> None:
+        res = subprocess.run(
+            ["bash", "-n", str(ROOT / "examples" / "backup-core.sh.example")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
 
 
 if __name__ == "__main__":
