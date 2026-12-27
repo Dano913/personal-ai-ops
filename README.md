@@ -2,7 +2,7 @@
 
 [Abrir la guía interactiva](https://dano913.github.io/personal-ai-ops/) · [Descargar ZIP](https://github.com/Dano913/personal-ai-ops/archive/refs/heads/main.zip)
 
-**Guía práctica y kit ejecutable (sin dependencias externas) para organizar tus proyectos con varios agentes de IA, automatizaciones deterministas a 0 tokens y verificación real de copias y servicios.**
+**Dirige varios agentes de IA y reserva tus tokens para lo que importa.** Guía práctica y kit ejecutable (sin dependencias externas) para organizar tus proyectos con distintos modelos —de pago o gratis— mientras la vigilancia del equipo, los backups cifrados y las alertas corren en scripts deterministas sin gastar créditos.
 
 Este repositorio extrae la capa genérica y reutilizable de un sistema personal de ingeniería asistida por IA: pensado para alguien que mantiene varios proyectos propios en su máquina y quiere orden, control de contexto/modelos y operación fiable **sin sobreingeniería**.
 
