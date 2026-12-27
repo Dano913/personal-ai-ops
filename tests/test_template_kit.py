@@ -1,4 +1,4 @@
-"""Suite completa de pruebas del kit Personal OS Template (100% stdlib)."""
+"""Suite completa de pruebas del kit Personal AI Ops (100% stdlib)."""
 
 from __future__ import annotations
 

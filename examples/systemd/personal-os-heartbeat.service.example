@@ -6,4 +6,4 @@ ConditionPathExists=%h/.config/personal-os/heartbeat.url
 [Service]
 Type=oneshot
 TimeoutStartSec=30
-ExecStart=/usr/bin/python3 %h/Proyectos/personal-os-template/scripts/heartbeat_ping.py
+ExecStart=/usr/bin/python3 %h/Proyectos/personal-ai-ops/scripts/heartbeat_ping.py

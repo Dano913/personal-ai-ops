@@ -1,1 +1,1 @@
-"""Generic deterministic scripts for Personal OS Template (100% Python stdlib)."""
+"""Generic deterministic scripts for Personal AI Ops (100% Python stdlib)."""

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal AI Ops · Guía y kit operativo multi-agente</title>
+    <meta
+      name="description"
+      content="Guía en español y kit ejecutable sin dependencias para dirigir varios agentes de IA, operar automatizaciones a 0 tokens y verificar backups reales."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <span>Personal AI Ops</span>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#recorrido">Puesta en marcha</a>
+          <a href="#laboratorio">Laboratorio</a>
+          <a href="#kit">Kit</a>
+          <a href="https://github.com/Dano913/personal-ai-ops" target="_blank" rel="noopener">GitHub ↗</a>
+          <button id="theme-toggle" class="theme-btn" type="button">Modo oscuro</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Guía de campo · 0 dependencias · Licencia MIT</div>
+            <h1>
+              Dirige varios agentes de IA.
+              <span class="accent-word">Opera tu equipo a 0 tokens.</span>
+            </h1>
+            <p class="lead">
+              Un sistema ligero y reproducible para mantener tus proyectos con distintos modelos
+              sin perder el contexto, ejecutar vigilancia y backups de forma determinista y
+              comprobar que puedes recuperar tus datos antes de confiar en ellos.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#recorrido">Puesta en marcha ↓</a>
+              <a class="btn" href="#laboratorio">Probar laboratorio</a>
+              <a
+                class="btn"
+                href="https://github.com/Dano913/personal-ai-ops/archive/refs/heads/main.zip"
+              >
+                Descargar ZIP
+              </a>
+            </div>
+            <div class="quick-cmd">
+              <code id="quick-cmd-text">git clone https://github.com/Dano913/personal-ai-ops.git &amp;&amp; cd personal-ai-ops &amp;&amp; make demo &amp;&amp; make check</code>
+              <button id="copy-cmd" class="copy-btn" type="button">Copiar</button>
+            </div>
+          </div>
+
+          <aside class="arch-card" aria-label="Arquitectura en 4 capas">
+            <p class="arch-caption">Arquitectura · 4 capas separadas</p>
+            <div class="layer-stack">
+              <div class="layer">
+                <div class="layer-top">
+                  <span class="layer-title">01 · Git + AGENTS.md + Skills</span>
+                  <span class="layer-tag">Fuente de verdad</span>
+                </div>
+                <p>Reglas cortas (&lt;2 KB), relevos verificables y commits limpios sin secretos.</p>
+              </div>
+              <div class="layer layer-accent">
+                <div class="layer-top">
+                  <span class="layer-title">02 · Arquitecto + Implementador</span>
+                  <span class="layer-tag">Pre-flight + Caché</span>
+                </div>
+                <p>Un solo escritor por repo, 4 perfiles de tarea y continuidad para preservar el prompt cache.</p>
+              </div>
+              <div class="layer">
+                <div class="layer-top">
+                  <span class="layer-title">03 · Jobs deterministas (systemd)</span>
+                  <span class="layer-tag">0 tokens</span>
+                </div>
+                <p>Salud configurable, parte tri-estado, simulacro de backup cifrado y heartbeat externo.</p>
+              </div>
+              <div class="layer">
+                <div class="layer-top">
+                  <span class="layer-title">04 · Operador en Docker Sandbox</span>
+                  <span class="layer-tag">Aislado</span>
+                </div>
+                <p>Red bridge, sin docker.sock, digest @sha256 y defensa explícita anti-prompt injection.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="recorrido" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-num">01 — De cero a producción</div>
+              <h2>Monta tu instancia privada en 5 fases</h2>
+              <p class="section-desc">
+                Cada fase aporta valor por sí sola. Empieza en local con Python stdlib y añade
+                backups, heartbeat externo o acceso privado solo cuando te haga falta.
+              </p>
+            </div>
+            <a
+              class="btn"
+              href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/00-puesta-en-marcha.md"
+              target="_blank"
+              rel="noopener"
+            >
+              Leer guía completa ↗
+            </a>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div>
+                <div class="card-kicker">Fase 0 · 2 min</div>
+                <h3>Prueba local sin cuentas</h3>
+                <p>Ejecuta el parte tri-estado ficticio, el simulacro de restauración SQLite y los 9 tests sin pip ni red.</p>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/00-puesta-en-marcha.md#fase-0--prueba-en-local-sin-instalar-nada-2-min"
+                target="_blank"
+                rel="noopener"
+              >
+                Ver comandos ↗
+              </a>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-kicker">Fase 1 · 10 min</div>
+                <h3>Instancia privada + config</h3>
+                <p>Copia AGENTS.md, roles y skills a tu espacio privado y rellena tu config.json fuera de Git.</p>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/02-gobernanza-y-recursos.md"
+                target="_blank"
+                rel="noopener"
+              >
+                Gobernanza y pre-flight ↗
+              </a>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-kicker">Fase 2 · 10 min</div>
+                <h3>Vigilancia a 0 tokens</h3>
+                <p>Activa check_host.py y run_job.py en systemd --user: silencioso en éxito, alerta solo en fallo real.</p>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/03-operacion-y-recuperacion.md"
+                target="_blank"
+                rel="noopener"
+              >
+                Operación determinista ↗
+              </a>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-kicker">Fase 3–4 · 20 min</div>
+                <h3>Backup cifrado + Heartbeat</h3>
+                <p>Snapshot SQLite seguro con rclone crypt, ensayo byte a byte en /tmp y monitor externo anti-silencios.</p>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/Dano913/personal-ai-ops/blob/main/examples/backup-core.sh.example"
+                target="_blank"
+                rel="noopener"
+              >
+                Ver plantilla backup ↗
+              </a>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-kicker">Fase 5 · Opcional</div>
+                <h3>Sandbox Docker + Tailscale</h3>
+                <p>Aísla tu asistente personal sin docker.sock y accede desde el móvil sin abrir puertos del router.</p>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/04-seguridad-y-aislamiento.md"
+                target="_blank"
+                rel="noopener"
+              >
+                Seguridad y aislamiento ↗
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="laboratorio" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-num">02 — Laboratorio interactivo</div>
+              <h2>Prueba la lógica aquí mismo (sin modelos ni servidor)</h2>
+              <p class="section-desc">
+                Dos simulaciones fieles a las reglas del repositorio: todo se calcula en tu navegador.
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="Simuladores interactivos">
+            <button
+              id="tab-triage"
+              class="tab-btn"
+              role="tab"
+              type="button"
+              aria-selected="true"
+              aria-controls="panel-triage"
+            >
+              Parte tri-estado y frescura
+            </button>
+            <button
+              id="tab-preflight"
+              class="tab-btn"
+              role="tab"
+              type="button"
+              aria-selected="false"
+              aria-controls="panel-preflight"
+            >
+              Pre-flight de tareas y modelos
+            </button>
+          </div>
+
+          <div id="panel-triage" class="lab-panel" role="tabpanel" aria-labelledby="tab-triage">
+            <div class="lab-grid">
+              <div class="control-box">
+                <div class="control-row">
+                  <div class="control-label">
+                    backup-nucleo
+                    <span class="control-sub">Umbral frescura: 48 h</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Estado de backup-nucleo">
+                    <button class="pill" type="button" data-check="backup-nucleo" data-state="ok" aria-pressed="true">ok</button>
+                    <button class="pill" type="button" data-check="backup-nucleo" data-state="failed" aria-pressed="false">fallo</button>
+                    <button class="pill" type="button" data-check="backup-nucleo" data-state="stale" aria-pressed="false">caducado</button>
+                    <button class="pill" type="button" data-check="backup-nucleo" data-state="unknown" aria-pressed="false">sin dato</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    servidor-api
+                    <span class="control-sub">Umbral frescura: 24 h</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Estado de servidor-api">
+                    <button class="pill" type="button" data-check="servidor-api" data-state="ok" aria-pressed="false">ok</button>
+                    <button class="pill" type="button" data-check="servidor-api" data-state="failed" aria-pressed="true">fallo</button>
+                    <button class="pill" type="button" data-check="servidor-api" data-state="stale" aria-pressed="false">caducado</button>
+                    <button class="pill" type="button" data-check="servidor-api" data-state="unknown" aria-pressed="false">sin dato</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    versiones-cli
+                    <span class="control-sub">Umbral frescura: 168 h</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Estado de versiones-cli">
+                    <button class="pill" type="button" data-check="versiones-cli" data-state="ok" aria-pressed="false">ok</button>
+                    <button class="pill" type="button" data-check="versiones-cli" data-state="failed" aria-pressed="false">fallo</button>
+                    <button class="pill" type="button" data-check="versiones-cli" data-state="stale" aria-pressed="true">caducado</button>
+                    <button class="pill" type="button" data-check="versiones-cli" data-state="unknown" aria-pressed="false">sin dato</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    sensor-remoto
+                    <span class="control-sub">Valor ausente / raro</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Estado de sensor-remoto">
+                    <button class="pill" type="button" data-check="sensor-remoto" data-state="ok" aria-pressed="false">ok</button>
+                    <button class="pill" type="button" data-check="sensor-remoto" data-state="failed" aria-pressed="false">fallo</button>
+                    <button class="pill" type="button" data-check="sensor-remoto" data-state="stale" aria-pressed="false">caducado</button>
+                    <button class="pill" type="button" data-check="sensor-remoto" data-state="unknown" aria-pressed="true">sin dato</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="output-box">
+                <div class="terminal-head">
+                  <span>Simulación local · fallos primero</span>
+                  <span>scripts/status_triage.py</span>
+                </div>
+                <div id="triage-output" class="terminal" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-preflight" class="lab-panel" role="tabpanel" aria-labelledby="tab-preflight" hidden>
+            <div class="lab-grid">
+              <div class="control-box">
+                <div class="control-row">
+                  <div class="control-label">
+                    Tipo de tarea
+                    <span class="control-sub">Define el rol y el nivel de modelo al abrir el hilo</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Tipo de tarea">
+                    <button class="pill" type="button" data-pf-task="mecanica" aria-pressed="false">mecánica</button>
+                    <button class="pill" type="button" data-pf-task="implementacion" aria-pressed="true">implementación</button>
+                    <button class="pill" type="button" data-pf-task="debugging" aria-pressed="false">debugging</button>
+                    <button class="pill" type="button" data-pf-task="ui" aria-pressed="false">UI / visión</button>
+                    <button class="pill" type="button" data-pf-task="operacion" aria-pressed="false">operación 0t</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    Estado del hilo actual
+                    <span class="control-sub">Protege el prompt cache frente a context rot</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Estado del hilo">
+                    <button class="pill" type="button" data-pf-thread="nuevo" aria-pressed="true">hilo nuevo</button>
+                    <button class="pill" type="button" data-pf-thread="misma" aria-pressed="false">misma subtarea</button>
+                    <button class="pill" type="button" data-pf-thread="largo" aria-pressed="false">hilo largo / cambio</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="output-box">
+                <div class="terminal-head">
+                  <span>Recomendación pre-flight</span>
+                  <span>agents/implementador.md</span>
+                </div>
+                <div id="pf-output" class="pf-result" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kit" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-num">03 — Qué te llevas en el repositorio</div>
+              <h2>Scripts sin dependencias, skills y plantillas reales</h2>
+              <p class="section-desc">
+                100 % biblioteca estándar de Python y Bash. Sin frameworks, sin base de datos externa
+                obligatoria y con 9 pruebas unitarias ejecutables en ~1 segundo.
+              </p>
+            </div>
+          </div>
+
+          <div class="kit-grid">
+            <div class="kit-item">
+              <code>scripts/check_host.py</code>
+              <p>Vigila unidades systemd, endpoints HTTP, Docker, disco y RAM a partir de tu config.json.</p>
+            </div>
+            <div class="kit-item">
+              <code>scripts/status_triage.py</code>
+              <p>Genera partes ordenados (FALLO → SIN VERIFICAR → OK) con control estricto de frescura.</p>
+            </div>
+            <div class="kit-item">
+              <code>scripts/run_job.py</code>
+              <p>Envuelve jobs periódicos con timeout, logs 0600 rotados y aviso opcional por Telegram.</p>
+            </div>
+            <div class="kit-item">
+              <code>scripts/verify_backup_restore.py</code>
+              <p>Restaura en /tmp efímero, valida PRAGMA integrity_check en SQLite y SHA-256 byte a byte.</p>
+            </div>
+            <div class="kit-item">
+              <code>scripts/heartbeat_ping.py</code>
+              <p>Ping externo cada 5 min (Healthchecks.io / Uptime Kuma) leyendo URL con permisos 600.</p>
+            </div>
+            <div class="kit-item">
+              <code>skills/relevo + repo-ship</code>
+              <p>Handoffs contrastando Git real y commits selectivos sin mezclar cambios ni secretos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Personal AI Ops · Licencia MIT</span>
+        <div class="footer-links">
+          <a href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/01-arquitectura.md" target="_blank" rel="noopener">Arquitectura ↗</a>
+          <a href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/02-gobernanza-y-recursos.md" target="_blank" rel="noopener">Gobernanza ↗</a>
+          <a href="https://github.com/Dano913/personal-ai-ops/blob/main/docs/04-seguridad-y-aislamiento.md" target="_blank" rel="noopener">Seguridad ↗</a>
+          <a href="https://github.com/Dano913/personal-ai-ops" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lab.js"></script>
+  </body>
+</html>

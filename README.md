@@ -1,4 +1,6 @@
-# Personal OS Template
+# Personal AI Ops
+
+[Abrir la guía interactiva](https://dano913.github.io/personal-ai-ops/) · [Descargar ZIP](https://github.com/Dano913/personal-ai-ops/archive/refs/heads/main.zip)
 
 **Guía práctica y kit ejecutable (sin dependencias externas) para organizar tus proyectos con varios agentes de IA, automatizaciones deterministas a 0 tokens y verificación real de copias y servicios.**
 
@@ -11,8 +13,8 @@ Este repositorio extrae la capa genérica y reutilizable de un sistema personal 
 Solo necesitas Python 3.10+:
 
 ```bash
-git clone <url-de-tu-repo> personal-os-template
-cd personal-os-template
+git clone https://github.com/Dano913/personal-ai-ops.git
+cd personal-ai-ops
 make demo
 make check
 ```
