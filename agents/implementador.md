@@ -22,6 +22,7 @@ Antes de abrir una sesión de implementación, clasifica la tarea en uno de esto
 ### Disciplina de continuidad y caché
 
 - **Mantén el modelo dentro del mismo hilo** mientras siga sano y encaje con la tarea: cambiar de modelo a mitad de conversación rompe el *prompt cache* y obliga a recargar todo el contexto en frío.
-- **Abre hilo limpio** al cambiar de subtarea o cuando el hilo largo empiece a degradar atención, usando [skills/relevo/SKILL.md](../skills/relevo/SKILL.md).
+- **Hilos cortos (~20–30 pasos, <100k tokens de contexto medio por paso):** al cambiar de subtarea o superar ese margen, avisa y abre hilo limpio usando [skills/relevo/SKILL.md](../skills/relevo/SKILL.md) para evitar *context rot*.
+- **No vuelques salidas gigantes al contexto:** acota siempre logs y archivos largos con `head`/`tail` o rangos de líneas concretos.
 - **Acota cada encargo a una fase verificable** (implementación + pruebas) para frenar bucles.
 - **Cambia de modelo solo por causa real:** fallos repetidos, latencia excesiva o límites `429`.
