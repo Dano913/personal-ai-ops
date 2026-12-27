@@ -1,0 +1,17 @@
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+*.url
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Estado efímero local
+.local/
+tmp/
+*.log

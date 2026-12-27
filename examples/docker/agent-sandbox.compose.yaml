@@ -1,0 +1,37 @@
+# Ejemplo de referencia: contenedor sandbox para agente personal/operador
+#
+# Buenas prácticas aplicadas:
+#   - Red bridge dedicada (sin acceso a 127.0.0.1 del host).
+#   - Sin /var/run/docker.sock ni montaje del HOME completo.
+#   - Imagen fijada por digest @sha256 (sustituye por el digest oficial verificado).
+#   - no-new-privileges:true, límites de memoria y PIDs, y rotación de logs.
+#   - Puerto publicado solo en 127.0.0.1 (exponer en remoto solo vía Tailscale/SSH).
+
+services:
+  agent:
+    image: ghcr.io/example/personal-agent@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    container_name: personal-agent-sandbox
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    working_dir: /workspace
+    networks:
+      - agent-net
+    environment:
+      - TZ=Europe/Madrid
+    ports:
+      - "127.0.0.1:9119:9119"
+    volumes:
+      - ./data:/opt/data
+      - ./workspace:/workspace
+    mem_limit: 4g
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  agent-net:
+    driver: bridge

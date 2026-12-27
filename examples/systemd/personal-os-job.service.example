@@ -1,0 +1,10 @@
+[Unit]
+Description=Personal OS periodic deterministic job (example)
+After=network-online.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=0
+WorkingDirectory=%h/Proyectos/personal-os-template
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/Proyectos/personal-os-template/scripts/run_job.py --name example-check --notify on-failure --timeout 120 -- /usr/bin/python3 %h/Proyectos/personal-os-template/scripts/status_triage.py %h/Proyectos/personal-os-template/examples/demo-estado.json

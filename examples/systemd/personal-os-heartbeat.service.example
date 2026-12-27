@@ -1,0 +1,9 @@
+[Unit]
+Description=Personal OS external heartbeat ping
+After=network-online.target
+ConditionPathExists=%h/.config/personal-os/heartbeat.url
+
+[Service]
+Type=oneshot
+TimeoutStartSec=30
+ExecStart=/usr/bin/python3 %h/Proyectos/personal-os-template/scripts/heartbeat_ping.py

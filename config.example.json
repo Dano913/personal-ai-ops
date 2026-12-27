@@ -1,0 +1,26 @@
+{
+  "owner": "tu-usuario",
+  "host_label": "mi-equipo",
+  "timezone": "Europe/Madrid",
+  "projects": [
+    {
+      "id": "app-ejemplo",
+      "path": "~/Proyectos/app-ejemplo",
+      "branch": "main"
+    }
+  ],
+  "backup": {
+    "remote": "crypt:",
+    "max_age_hours": 48,
+    "sqlite_targets": [
+      ["sqlite:app", "config/app/app.db"]
+    ],
+    "inventory_path": "inventario/latest.json",
+    "witness_remote": "dotfiles/.gitconfig",
+    "witness_local": "~/.gitconfig"
+  },
+  "heartbeat": {
+    "url_file": "~/.config/personal-os/heartbeat.url",
+    "interval_minutes": 5
+  }
+}

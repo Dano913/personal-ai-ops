@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-27T17:00:00Z",
+  "checks": [
+    {
+      "name": "backup-nucleo",
+      "state": "ok",
+      "detail": "completado y verificado",
+      "updated_at": "2026-12-27T14:05:00Z",
+      "max_age_hours": 48
+    },
+    {
+      "name": "servidor-api",
+      "state": "failed",
+      "detail": "sin respuesta en 127.0.0.1:8100/health (ejemplo ficticio)",
+      "updated_at": "2026-12-27T16:59:00Z",
+      "max_age_hours": 24
+    },
+    {
+      "name": "versiones-cli",
+      "state": "ok",
+      "detail": "última comprobación hace 10 días (debe marcarse SIN VERIFICAR por frescura)",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "max_age_hours": 168
+    },
+    {
+      "name": "sensor-remoto",
+      "state": "desconocido",
+      "detail": "valor no estándar -> pasa a SIN VERIFICAR"
+    }
+  ]
+}
