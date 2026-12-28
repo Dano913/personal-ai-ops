@@ -62,6 +62,7 @@ flowchart TD
   - [AGENTS.md](AGENTS.md) — normas base cortas (<2 KB) listas para copiar a cualquier repo.
   - [agents/arquitecto.md](agents/arquitecto.md), [agents/implementador.md](agents/implementador.md) (incluye matriz *pre-flight* de selección de modelo y disciplina de prompt cache) y [agents/operador.md](agents/operador.md).
 - **Skills reutilizables:**
+  - [skills/context-handoff/SKILL.md](skills/context-handoff/SKILL.md) — handoff corto y verificado en inglés (con `scripts/git_snapshot.py` y plantilla) listo para empaquetar y publicar en Agensi.
   - [skills/relevo/SKILL.md](skills/relevo/SKILL.md) — cambio limpio de agente o hilo nuevo contrastando el estado real de Git.
   - [skills/repo-ship/SKILL.md](skills/repo-ship/SKILL.md) — validación, commit selectivo y push sin mezclar cambios ajenos ni filtrar secretos.
 - **Scripts deterministas (100 % stdlib Python):**
