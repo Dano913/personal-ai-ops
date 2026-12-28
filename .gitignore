@@ -11,7 +11,8 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Estado efímero local
+# Estado efímero local y artefactos empaquetados
 .local/
 tmp/
+dist/
 *.log

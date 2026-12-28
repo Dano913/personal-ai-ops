@@ -71,6 +71,7 @@ flowchart TD
   - [scripts/verify_backup_restore.py](scripts/verify_backup_restore.py) — simulacro efímero de restauración (`rclone` o `--self-test` local) con `PRAGMA integrity_check` y SHA-256.
   - [scripts/heartbeat_ping.py](scripts/heartbeat_ping.py) — señal externa anti-silencios (Healthchecks.io / Uptime Kuma) leyendo la URL desde un archivo `0600` fuera de Git.
   - [scripts/validate_repo.py](scripts/validate_repo.py) — validador de enlaces Markdown y patrones de secretos.
+  - [scripts/lint_skill.py](scripts/lint_skill.py) y [scripts/package_skill.py](scripts/package_skill.py) — validador y empaquetador de skills en formato ZIP (`SKILL.md` en la raíz, frontmatter, seguridad y límite 50 MB; `make lint-skills` y `make package-skill SKILL=<nombre>`).
 - **Plantillas de despliegue de ejemplo:**
   - [examples/backup-core.sh.example](examples/backup-core.sh.example) — backup cifrado con `rclone crypt` + snapshots consistentes de SQLite (`.backup` + `PRAGMA integrity_check`).
   - [examples/systemd/](examples/systemd/personal-os-job.service.example) — unidades `systemd --user` para jobs periódicos y heartbeat.
